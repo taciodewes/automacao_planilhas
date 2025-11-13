@@ -1,0 +1,3 @@
+[submodule "src/pylogcfg"]
+	path = src/pylogcfg
+	url = https://github.com/taciodewes/pylogcfg.git
