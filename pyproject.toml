@@ -1,0 +1,54 @@
+[project]
+name = "spreadsheet_automation"
+description = "Spreadsheet Automation"
+authors = [
+  { name = "Tacio Dewes", email = "taciodewes@gmail.com" }
+]
+version = "0.0.1"
+license = "MIT"
+readme = "readme.md"
+requires-python = ">=3.10"
+dependencies = [
+  "pandas",
+  "plotly",
+  "openpyxl",
+  "xlsxwriter"
+]
+
+[tool.black]
+line-length = 88
+target-version = ["py310", "py311", "py312", "py313"]
+include = '\.pyi?$'
+exclude = '''
+(
+  /(
+      \.git
+    | \.venv
+    | \.vscode
+    | \.mypy_cache
+    | \.pytest_cache
+    | \.ruff_cache
+    | build
+    | dist
+    | data
+  )/
+)
+'''
+
+[tool.isort]
+profile = "black"
+line_length = 88
+multi_line_output = 3
+include_trailing_comma = true
+known_first_party = ["automacao_planilhas"]
+
+[tool.pylint."MESSAGES CONTROL"]
+disable = ["C0114", "C0115", "C0116"]
+
+[tool.pylint."BASIC"]
+good-names = ["df", "log", "from"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-v --cov=spreadsheet_automation --cov-report=term-missing --cov-report=html"
